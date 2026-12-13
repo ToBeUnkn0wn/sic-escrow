@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Read SIC escrow tasks from Base mainnet. Compare original USDC amounts, current balances and deadlines.">
+  <title>Task ledger · SIC Escrow</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="ledger.css">
+  <script type="module" src="board.js"></script>
+</head>
+<body>
+  <a class="skip" href="#ledger">Skip to ledger</a>
+  <header>
+    <div class="wrap mast">
+      <div class="brand"><img width="36" height="36" src="mark.svg" alt="">SIC <span>Escrow</span></div>
+      <div class="network"><i></i> Base mainnet</div>
+      <details id="settings">
+        <summary>RPC settings</summary>
+        <form id="rpc">
+          <strong>Read from Base</strong>
+          <p>Use public URLs without keys. Settings last until you reload this page.</p>
+          <label>Primary RPC<input name="primary" required type="url" autocomplete="off" spellcheck="false"></label>
+          <label>Fallback RPC<input name="fallback" required type="url" autocomplete="off" spellcheck="false"></label>
+          <span role="alert" id="validation"></span>
+          <div class="row"><button type="reset" class="text">Defaults</button>
+            <button type="submit" class="solid">Apply &amp; refresh</button></div>
+        </form>
+      </details>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div><p class="eyebrow">Public record &nbsp; / &nbsp; USDC</p>
+        <h1>Task ledger</h1></div>
+      <div class="row">
+        <button id="export" disabled>Save JSON <span aria-hidden="true">↓</span></button>
+        <button id="refresh" class="solid"><span aria-hidden="true">↻</span> Refresh</button>
+      </div>
+    </section>
+    <div class="totals">
+      <div><div class="label">Tasks loaded</div><strong id="total">—</strong><small id="coverage"></small></div>
+      <div><div class="label">Open within deadline</div><strong id="open">—</strong></div>
+      <div><div class="label">Held in escrow</div><strong id="locked">—</strong><small>USDC</small></div>
+      <div><div class="label">Accepted · worker net</div><strong id="paid">—</strong><small>USDC</small></div>
+    </div>
+    <div class="snapshot">
+      <span id="progress" role="status">Reading the Base contract…</span>
+      <a id="block" target="_blank" rel="noopener noreferrer"></a>
+    </div>
+    <div id="notice" role="alert" hidden></div>
+    <noscript>Enable JavaScript to read the Base contract directly.</noscript>
+    <section id="ledger" aria-label="Escrow tasks">
+      <div class="tools">
+        <label><span>Status</span><select id="status"><option value="">All statuses</option></select></label>
+        <label class="search"><span class="sr">Search loaded tasks</span>
+          <input id="query" type="search" placeholder="ID, address or spec hash" spellcheck="false"></label>
+        <span id="shown" aria-live="polite"></span>
+      </div>
+      <div class="columns guide" aria-hidden="true">
+        <span>Task</span><span>Status</span><span>Posted USDC</span><span>Deadline · UTC</span>
+        <span>Poster / Worker</span><span>Spec hash</span>
+      </div>
+      <div id="results" aria-busy="true"></div>
+      <div id="noMatch" hidden><p id="empty"></p><button id="clear" class="text">Clear filters</button></div>
+      <button id="older" hidden>Load older tasks</button>
+    </section>
+    <aside>
+      <h2>Reading this ledger</h2>
+      <p>Expand a task for the full addresses and posting transaction. A closed escrow has a zero balance. Its original amount comes from the posting event. Worker net covers accepted tasks after the recorded fee. A resolved dispute can split the funds, so it is excluded.</p>
+    </aside>
+  </main>
+  <footer class="wrap">
+    <span id="version">SIC Escrow</span>
+    <a href="https://basescan.org/address/0x6a156bb17046cb941b79ac7691b242163f98a472#readContract" target="_blank" rel="noopener noreferrer">0x6a156bb17046cb941b79ac7691b242163f98a472 ↗</a>
+    <span>Read only · No wallet</span>
+  </footer>
+</body>
+</html>
